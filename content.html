@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محول أرقام الهواتف العالمي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Cairo Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.5s ease;
+            color: #0f172a;
+            background-color: #f8fafc;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23e2e8f0' fill-opacity='0.4'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm-9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm-9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm-9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm-9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9z'/%3E%3Cpath d='M6 5V0h1v5h4v1h-4v9H6v-9H0V5h6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .dark body {
+             color: #e2e8f0;
+             background-color: #020617;
+             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%231e293b' fill-opacity='0.4'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm-9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm-9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm-9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm-9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9z'/%3E%3Cpath d='M6 5V0h1v5h4v1h-4v9H6v-9H0V5h6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; border: 2px solid transparent; background-clip: content-box;}
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        
+        .custom-focus-ring:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.4);
+        }
+        .tooltip { position: relative; display: inline-block; }
+        .tooltip .tooltiptext {
+            visibility: hidden; width: 140px; background-color: #1f2937; color: #fff;
+            text-align: center; border-radius: 6px; padding: 5px 0; position: absolute;
+            z-index: 10; bottom: 125%; left: 50%; margin-left: -70px;
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+        
+        .operator-badge {
+             padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+             border: 1px solid rgba(255,255,255,0.2);
+        }
+        .vodafone { background-color: #E60000; color: white; }
+        .orange { background-color: #FF7900; color: white; }
+        .etisalat { background-color: #8BC53F; color: white; }
+        .we { background-color: #7B1B81; color: white; }
+        .unknown { background-color: #64748b; color: white; }
+
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        .details-arrow { transition: transform 0.2s; }
+        details[open] .details-arrow { transform: rotate(180deg); }
+
+        .btn-primary {
+            background-image: linear-gradient(to right, #4f46e5, #6366f1);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+        }
+        .loader {
+            width: 18px; height: 18px; border: 2px solid #FFF; border-bottom-color: transparent; border-radius: 50%;
+            display: inline-block; box-sizing: border-box; animation: rotation 1s linear infinite;
+        }
+        @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-green-500 text-white py-2 px-5 rounded-lg shadow-xl flex items-center gap-2 z-50">
+        <i data-lucide="check-circle"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="fixed inset-0 flex items-center justify-center p-4 z-50">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-sm bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-2xl shadow-2xl p-8 fade-in">
+            <h2 class="text-3xl font-black text-center text-slate-800 dark:text-white mb-6">تسجيل الدخول</h2>
+            <div id="login-error" class="hidden bg-red-100 dark:bg-red-900/30 border-r-4 border-red-500 text-red-700 dark:text-red-300 p-3 rounded-lg mb-4 text-sm">
+                اسم المستخدم أو كلمة المرور غير صحيحة.
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Username</label>
+                    <div class="relative mt-1">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                            <i data-lucide="user" class="w-5 h-5 text-slate-400"></i>
+                        </span>
+                        <input type="text" id="username" class="w-full p-3 pl-10 border border-slate-300 dark:border-slate-600 bg-slate-100/50 dark:bg-slate-800/50 rounded-lg custom-focus-ring" placeholder="admin">
+                    </div>
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Password</label>
+                     <div class="relative mt-1">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                            <i data-lucide="lock" class="w-5 h-5 text-slate-400"></i>
+                        </span>
+                        <input type="password" id="password" class="w-full p-3 pl-10 border border-slate-300 dark:border-slate-600 bg-slate-100/50 dark:bg-slate-800/50 rounded-lg custom-focus-ring" placeholder="password">
+                    </div>
+                </div>
+            </div>
+            <button onclick="handleLogin()" class="btn-primary w-full mt-6 text-white font-bold py-3 rounded-lg">
+                دخول
+            </button>
+            <p class="text-xs text-center text-slate-500 dark:text-slate-400 mt-4">
+                للحصول على صلاحية الدخول، يرجى التواصل مع محمد مبروك: 0102011049
+            </p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="hidden w-full max-w-6xl mx-auto">
+        <div class="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-2xl shadow-2xl shadow-slate-300/30 dark:shadow-black/30 overflow-hidden">
+             <div class="p-4 border-b border-white/20 dark:border-slate-700 flex justify-between items-center">
+                <h1 class="text-xl font-extrabold text-slate-800 dark:text-white">محول الأرقام العالمي</h1>
+                <div class="flex items-center gap-2">
+                    <button onclick="handleLogout()" class="p-2 rounded-full text-slate-500 dark:text-slate-400 hover:bg-black/10 dark:hover:bg-white/10 transition-colors duration-200 tooltip custom-focus-ring">
+                        <i data-lucide="log-out"></i>
+                        <span class="tooltiptext">تسجيل الخروج</span>
+                    </button>
+                    <button onclick="toggleTheme()" class="p-2 rounded-full text-slate-500 dark:text-slate-400 hover:bg-black/10 dark:hover:bg-white/10 transition-colors duration-200 tooltip custom-focus-ring">
+                        <i id="theme-icon" data-lucide="moon"></i>
+                        <span class="tooltiptext">تغيير المظهر</span>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Left Side: Input & Options -->
+                <div>
+                    <h2 class="text-lg font-bold text-slate-700 dark:text-slate-200 mb-4 border-b-2 border-indigo-500 pb-2 inline-block">1. الإدخال والخيارات</h2>
+                    
+                    <div class="mb-4">
+                         <label for="country-selector" class="block font-medium text-slate-700 dark:text-slate-300 mb-2">اختر الدولة:</label>
+                         <select id="country-selector" class="w-full p-3 border border-slate-300/70 dark:border-slate-600/70 bg-slate-100/50 dark:bg-slate-800/50 text-slate-800 dark:text-slate-200 rounded-lg custom-focus-ring transition duration-200"></select>
+                    </div>
+
+                    <div class="relative mb-4">
+                        <div class="flex items-center gap-4 mb-2">
+                             <label for="phone-numbers-input" class="block font-medium text-slate-700 dark:text-slate-300">ضع الأرقام هنا:</label>
+                             <button onclick="document.getElementById('file-input').click()" class="text-sm font-semibold text-indigo-500 hover:underline flex items-center gap-1">
+                                <i data-lucide="upload" class="w-4 h-4"></i>
+                                <span>استيراد من ملف</span>
+                             </button>
+                             <input type="file" id="file-input" class="hidden" accept=".txt,.csv" onchange="handleFileUpload(event)">
+                        </div>
+                        <textarea id="phone-numbers-input" rows="8" class="w-full p-4 border border-slate-300/70 dark:border-slate-600/70 bg-slate-100/50 dark:bg-slate-800/50 text-slate-800 dark:text-slate-200 rounded-lg custom-focus-ring transition duration-200 resize-y" placeholder="محمد, 01012345678..."></textarea>
+                    </div>
+
+                    <div class="relative mb-4">
+                        <label for="whatsapp-message" class="block font-medium text-slate-700 dark:text-slate-300 mb-2">رسالة واتساب (اختياري):</label>
+                        <textarea id="whatsapp-message" rows="3" class="w-full p-4 border border-slate-300/70 dark:border-slate-600/70 bg-slate-100/50 dark:bg-slate-800/50 text-slate-800 dark:text-slate-200 rounded-lg custom-focus-ring transition duration-200 resize-y" placeholder="مرحباً [name]، ..."></textarea>
+                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                            نصيحة: لإدخال أسماء، استخدم صيغة "الاسم,الرقم" في كل سطر. ثم استخدم `[name]` في رسالتك.
+                        </p>
+                    </div>
+                    
+                     <div class="relative mb-6">
+                        <label for="chunk-size-input" class="block font-medium text-slate-700 dark:text-slate-300 mb-2">تقسيم النتائج إلى مجموعات (اختياري):</label>
+                        <input type="number" id="chunk-size-input" min="1" class="w-full p-3 border border-slate-300/70 dark:border-slate-600/70 bg-slate-100/50 dark:bg-slate-800/50 text-slate-800 dark:text-slate-200 rounded-lg custom-focus-ring transition duration-200" placeholder="مثال: 50">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                            اترك الحقل فارغاً لعرض كل الأرقام في قائمة واحدة.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button id="convert-btn" onclick="convertNumbers()" class="btn-primary w-full flex items-center justify-center gap-2 text-white font-bold py-3 px-6 rounded-lg focus:outline-none focus:ring-4 focus:ring-indigo-300 dark:focus:ring-indigo-800 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i data-lucide="sparkles" id="convert-btn-icon"></i>
+                            <div id="convert-btn-loader" class="loader hidden"></div>
+                            <span id="convert-btn-text">تحويل</span>
+                        </button>
+                        <button onclick="clearAll()" class="w-full flex items-center justify-center gap-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold py-3 px-6 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 focus:outline-none focus:ring-4 focus:ring-slate-300 dark:focus:ring-slate-600 transition">
+                             <i data-lucide="trash-2"></i>
+                            <span>مسح الكل</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Side: Output & Stats -->
+                <div id="output-section" class="hidden">
+                     <h2 class="text-lg font-bold text-slate-700 dark:text-slate-200 mb-4 border-b-2 border-indigo-500 pb-2 inline-block">2. النتائج والإحصائيات</h2>
+                     
+                     <div class="mb-4">
+                        <label class="block font-medium text-slate-700 dark:text-slate-300 mb-2">صيغة النسخ:</label>
+                        <div class="flex items-center gap-4 p-1 bg-slate-200/50 dark:bg-slate-800/50 rounded-lg w-fit">
+                            <button onclick="setCopyFormat('comma', this)" class="copy-format-btn active px-3 py-1 text-sm font-semibold rounded-md transition-colors">فاصلة</button>
+                            <button onclick="setCopyFormat('newline', this)" class="copy-format-btn px-3 py-1 text-sm font-semibold rounded-md transition-colors">سطر جديد</button>
+                        </div>
+                     </div>
+                     
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center mb-4 fade-in">
+                        <div class="bg-black/5 dark:bg-white/5 p-3 rounded-lg"><p class="text-sm text-slate-500 dark:text-slate-400">الإجمالي</p><p id="total-found" class="text-2xl font-bold text-slate-800 dark:text-white">0</p></div>
+                        <div class="bg-yellow-400/10 dark:bg-yellow-400/10 p-3 rounded-lg"><p class="text-sm text-yellow-600 dark:text-yellow-400">مكرر</p><p id="total-duplicates" class="text-2xl font-bold text-yellow-500 dark:text-yellow-400">0</p></div>
+                        <div class="bg-green-400/10 dark:bg-green-400/10 p-3 rounded-lg"><p class="text-sm text-green-600 dark:text-green-400">صالح</p><p id="total-converted" class="text-2xl font-bold text-green-500 dark:text-green-400">0</p></div>
+                        <div class="bg-red-400/10 dark:bg-red-400/10 p-3 rounded-lg"><p class="text-sm text-red-600 dark:text-red-400">غير صالح</p><p id="total-invalid" class="text-2xl font-bold text-red-500 dark:text-red-400">0</p></div>
+                    </div>
+                    
+                    <div class="relative mb-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="font-medium text-slate-700 dark:text-slate-300">الأرقام المحولة:</label>
+                             <div class="flex items-center gap-2">
+                                <button onclick="exportVCard()" class="p-2 rounded-lg bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-black/10 dark:hover:bg-white/10 transition-colors tooltip custom-focus-ring">
+                                   <i data-lucide="contact"></i><span class="tooltiptext">تصدير VCF</span>
+                                </button>
+                                <button onclick="copyResults('converted')" class="p-2 rounded-lg bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-black/10 dark:hover:bg-white/10 transition-colors tooltip custom-focus-ring">
+                                   <i data-lucide="copy"></i><span class="tooltiptext">نسخ كل الصالح</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="output-list" class="h-48 overflow-y-auto p-1 border bg-slate-50/50 dark:bg-slate-900/50 border-slate-300/70 dark:border-slate-700 rounded-lg"></div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="font-medium text-slate-700 dark:text-slate-300">أرقام لم يتم تحويلها:</label>
+                            <button onclick="copyResults('invalid')" class="p-2 rounded-lg bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-black/10 dark:hover:bg-white/10 transition-colors tooltip custom-focus-ring">
+                               <i data-lucide="copy"></i><span class="tooltiptext">نسخ غير الصالحة</span>
+                            </button>
+                        </div>
+                        <textarea id="invalid-output" rows="3" readonly class="w-full p-3 border bg-slate-50/50 dark:bg-slate-900/50 border-slate-300/70 dark:border-slate-700 rounded-lg resize-y custom-focus-ring"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- AUTH CONSTANTS ---
+        const CORRECT_USER = 'admin';
+        const CORRECT_PASS = 'password123';
+
+        // --- DATA ---
+        const countries = [
+            { name: "مصر", code: "20", localPrefix: "0", length: 11, mobilePrefix: "1", iso: "eg" },
+            { name: "السعودية", code: "966", localPrefix: "0", length: 10, mobilePrefix: "5", iso: "sa" },
+            { name: "الإمارات", code: "971", localPrefix: "0", length: 10, mobilePrefix: "5", iso: "ae" },
+            { name: "الكويت", code: "965", localPrefix: "", length: 8, mobilePrefix: "", iso: "kw" },
+            { name: "قطر", code: "974", localPrefix: "", length: 8, mobilePrefix: "", iso: "qa" },
+            { name: "الأردن", code: "962", localPrefix: "0", length: 10, mobilePrefix: "7", iso: "jo" },
+            { name: "الولايات المتحدة", code: "1", localPrefix: "", length: 10, mobilePrefix: "", iso: "us" },
+        ];
+        let convertedList = [], invalidList = [], renderedChunks = [];
+        let copyFormat = 'comma'; // 'comma' or 'newline'
+
+        // --- ELEMENTS ---
+        const loginOverlay = document.getElementById('login-overlay');
+        const mainApp = document.getElementById('main-app');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const loginError = document.getElementById('login-error');
+        const themeIcon = document.getElementById('theme-icon');
+        const countrySelector = document.getElementById('country-selector');
+        const inputElement = document.getElementById('phone-numbers-input');
+        const whatsappMessageElement = document.getElementById('whatsapp-message');
+        const outputListDiv = document.getElementById('output-list');
+        const invalidOutputTextarea = document.getElementById('invalid-output');
+        const outputSection = document.getElementById('output-section');
+        const convertBtn = document.getElementById('convert-btn');
+        const convertBtnText = document.getElementById('convert-btn-text');
+        
+        // --- AUTH LOGIC ---
+        function handleLogin() {
+            const user = usernameInput.value;
+            const pass = passwordInput.value;
+            if (user === CORRECT_USER && pass === CORRECT_PASS) {
+                localStorage.setItem('isLoggedIn', 'true');
+                loginOverlay.classList.add('hidden');
+                mainApp.classList.remove('hidden');
+                mainApp.classList.add('fade-in');
+            } else {
+                loginError.classList.remove('hidden');
+                loginOverlay.querySelector('.relative.w-full').classList.add('shake');
+                setTimeout(() => {
+                    loginOverlay.querySelector('.relative.w-full').classList.remove('shake');
+                }, 500);
+            }
+        }
+        
+        function handleLogout() {
+            localStorage.removeItem('isLoggedIn');
+            location.reload();
+        }
+
+        // --- CORE LOGIC ---
+        function getEgyptianOperator(number) {
+            const prefix = number.substring(3, 5);
+            if (prefix === '10') return { name: 'Vodafone', class: 'vodafone' };
+            if (prefix === '12') return { name: 'Orange', class: 'orange' };
+            if (prefix === '11') return { name: 'Etisalat', class: 'etisalat' };
+            if (prefix === '15') return { name: 'WE', class: 'we' };
+            return { name: 'Unknown', class: 'unknown' };
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                inputElement.value = e.target.result;
+                showToast(`تم تحميل ملف "${file.name}" بنجاح.`);
+            };
+            reader.readAsText(file);
+            event.target.value = null;
+        }
+
+        function convertNumbers() {
+            convertBtn.disabled = true;
+            convertBtnText.textContent = "جاري المعالجة...";
+            document.getElementById('convert-btn-icon').classList.add('hidden');
+            document.getElementById('convert-btn-loader').classList.remove('hidden');
+
+            setTimeout(() => {
+                const rawInput = inputElement.value;
+                if (!rawInput.trim()) {
+                    showToast("الرجاء إدخال أرقام أولاً.", 'error');
+                    resetConvertButton();
+                    return;
+                }
+
+                const selectedCountry = countries.find(c => c.code === countrySelector.value);
+                const lines = rawInput.split(/\r?\n/).filter(line => line.trim() !== '');
+                
+                convertedList = [], invalidList = [];
+                const uniqueNumbers = new Set();
+                let duplicatesCount = 0;
+
+                lines.forEach(line => {
+                    const parts = line.split(/[,;\t|]/).map(p => p.trim());
+                    let name = null, number_str;
+                    if (parts.length > 1 && isNaN(parts[0].replace(/[-()\s]/g, ''))) {
+                        name = parts[0];
+                        number_str = parts.slice(1).join('');
+                    } else {
+                        number_str = parts.join('');
+                    }
+
+                    let cleanNumber = number_str.replace(/[^\d+]/g, '');
+                    if (uniqueNumbers.has(cleanNumber)) {
+                        duplicatesCount++;
+                        return;
+                    }
+                    uniqueNumbers.add(cleanNumber);
+
+                    let internationalNumber = null;
+                    if (cleanNumber.startsWith(selectedCountry.code, cleanNumber.startsWith('+') ? 1 : 0)) {
+                         let tempNum = cleanNumber.startsWith('+') ? cleanNumber : `+${cleanNumber}`;
+                         if (tempNum.length === selectedCountry.code.length + 1 + selectedCountry.length - selectedCountry.localPrefix.length) {
+                             internationalNumber = tempNum;
+                         }
+                    } else if (cleanNumber.startsWith(selectedCountry.localPrefix) && selectedCountry.localPrefix !== "") {
+                        if (cleanNumber.length === selectedCountry.length) {
+                             internationalNumber = `+${selectedCountry.code}${cleanNumber.substring(selectedCountry.localPrefix.length)}`;
+                        }
+                    } else if (selectedCountry.localPrefix === "" && /^\d+$/.test(cleanNumber) && cleanNumber.length === selectedCountry.length) {
+                        internationalNumber = `+${selectedCountry.code}${cleanNumber}`;
+                    }
+
+                    if (internationalNumber) {
+                        const result = { original: line, converted: internationalNumber, name: name };
+                        if (selectedCountry.code === '20') {
+                            result.operator = getEgyptianOperator(internationalNumber);
+                        }
+                        convertedList.push(result);
+                    } else {
+                        invalidList.push(line);
+                    }
+                });
+                
+                if (duplicatesCount > 0) {
+                    showToast(`تم العثور على ${duplicatesCount} رقم مكرر وتجاهلهم.`);
+                }
+                renderResults(duplicatesCount);
+                resetConvertButton();
+            }, 500);
+        }
+        
+        function resetConvertButton() {
+            convertBtn.disabled = false;
+            convertBtnText.textContent = "تحويل";
+            document.getElementById('convert-btn-icon').classList.remove('hidden');
+            document.getElementById('convert-btn-loader').classList.add('hidden');
+        }
+
+        function renderResults(duplicatesCount = 0) {
+            document.getElementById('total-found').textContent = convertedList.length + invalidList.length + duplicatesCount;
+            document.getElementById('total-duplicates').textContent = duplicatesCount;
+            document.getElementById('total-converted').textContent = convertedList.length;
+            document.getElementById('total-invalid').textContent = invalidList.length;
+
+            const chunkSize = parseInt(document.getElementById('chunk-size-input').value, 10);
+            outputListDiv.innerHTML = '';
+
+            if (chunkSize > 0 && convertedList.length > 0) {
+                renderChunkedView(chunkSize);
+            } else {
+                renderFlatView();
+            }
+            
+            invalidOutputTextarea.value = invalidList.join('\n');
+            
+            if (outputSection.classList.contains('hidden')) {
+                outputSection.classList.remove('hidden');
+                outputSection.classList.add('fade-in');
+            }
+            lucide.createIcons();
+        }
+
+        function renderFlatView() {
+            if (convertedList.length === 0) {
+                outputListDiv.innerHTML = `<p class="text-slate-400 text-center p-4">لا توجد أرقام صالحة لعرضها.</p>`;
+                return;
+            }
+            const listContainer = document.createElement('div');
+            convertedList.forEach(item => {
+                listContainer.appendChild(createContactElement(item));
+            });
+            outputListDiv.appendChild(listContainer);
+        }
+
+        function renderChunkedView(chunkSize) {
+            renderedChunks = [];
+            for (let i = 0; i < convertedList.length; i += chunkSize) {
+                renderedChunks.push(convertedList.slice(i, i + chunkSize));
+            }
+
+            if (renderedChunks.length === 0) {
+                renderFlatView(); return;
+            }
+
+            renderedChunks.forEach((chunk, index) => {
+                const details = document.createElement('details');
+                details.className = 'mb-2 border border-white/10 dark:border-slate-700 rounded-lg bg-black/5 dark:bg-white/5 open:shadow-lg transition-shadow';
+                
+                const startNum = index * chunkSize + 1;
+                const endNum = startNum + chunk.length - 1;
+                
+                details.innerHTML = `
+                    <summary class="p-3 font-bold flex justify-between items-center text-slate-700 dark:text-slate-200 hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                        <span>المجموعة ${index + 1} (${chunk.length} أرقام)</span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="copyChunk(event, ${index})" class="p-1 rounded-md text-slate-500 hover:bg-black/10 dark:hover:bg-white/20 transition-colors tooltip custom-focus-ring">
+                                <i data-lucide="copy"></i> <span class="tooltiptext">نسخ المجموعة</span>
+                            </button>
+                            <i data-lucide="chevron-down" class="details-arrow"></i>
+                        </div>
+                    </summary>
+                    <div class="p-2 border-t border-white/10 dark:border-slate-700"></div>
+                `;
+                
+                const contentDiv = details.querySelector('div');
+                chunk.forEach(item => contentDiv.appendChild(createContactElement(item)));
+                outputListDiv.appendChild(details);
+            });
+        }
+        
+        function createContactElement(item) {
+            const div = document.createElement('div');
+            div.className = 'flex items-center justify-between p-2 hover:bg-black/5 dark:hover:bg-white/5 rounded-md';
+            
+            const messageTemplate = whatsappMessageElement.value;
+            let operatorBadge = item.operator ? `<span class="operator-badge ${item.operator.class}">${item.operator.name}</span>` : '';
+            
+            let displayName = item.name 
+                ? `<div class="flex flex-col text-right"><span class="font-bold text-slate-800 dark:text-slate-200">${item.name}</span><span class="text-sm text-slate-500 dark:text-slate-400 font-mono">${item.converted}</span></div>`
+                : `<span class="text-slate-800 dark:text-slate-200 font-mono">${item.converted}</span>`;
+            
+            let finalMessage = messageTemplate.replace(/\[name\]/gi, item.name || '');
+            const whatsappLink = `https://wa.me/${item.converted.replace('+', '')}?text=${encodeURIComponent(finalMessage)}`;
+
+            div.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <a href="${whatsappLink}" target="_blank" class="p-2 rounded-lg text-green-500 hover:bg-green-500/10 transition-colors tooltip custom-focus-ring">
+                        <i data-lucide="send"></i> <span class="tooltiptext">افتح في واتساب</span>
+                    </a>
+                   ${displayName}
+                </div>
+                 <div class="flex items-center gap-2"> ${operatorBadge} </div>
+            `;
+            return div;
+        }
+
+        function copyChunk(event, index) {
+            event.stopPropagation();
+            if (index >= renderedChunks.length) return;
+            const chunk = renderedChunks[index];
+            const list = chunk.map(i => i.converted);
+            if (list.length === 0) return showToast("المجموعة فارغة!", 'error');
+            
+            const separator = copyFormat === 'comma' ? ',' : '\n';
+            copyToClipboard(list.join(separator), `تم نسخ ${list.length} رقم من المجموعة ${index + 1} بنجاح!`);
+        }
+        
+        function copyToClipboard(text, successMessage) {
+            if (!navigator.clipboard) {
+                fallbackCopy(text, successMessage); return;
+            }
+            navigator.clipboard.writeText(text).then(() => showToast(successMessage), () => fallbackCopy(text, successMessage));
+        }
+
+        function fallbackCopy(text, successMessage) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.top = "0"; textArea.style.left = "0"; textArea.style.position = "fixed";
+            document.body.appendChild(textArea);
+            textArea.focus(); textArea.select();
+            try {
+              document.execCommand('copy') ? showToast(successMessage) : showToast('فشل النسخ.', 'error');
+            } catch (err) { showToast('فشل النسخ.', 'error'); }
+            document.body.removeChild(textArea);
+        }
+
+        function copyResults(type) {
+            const list = type === 'converted' ? convertedList.map(i => i.converted) : invalidList;
+            if (list.length === 0) return showToast("لا يوجد شيء لنسخه!", 'error');
+            
+            const separator = copyFormat === 'comma' ? ',' : '\n';
+            copyToClipboard(list.join(separator), `تم نسخ ${list.length} رقم بنجاح!`);
+        }
+
+        function exportVCard() {
+            if (convertedList.length === 0) return showToast("لا توجد أرقام صالحة للتصدير!", 'error');
+            let vcardString = "";
+            convertedList.forEach(item => {
+                vcardString += "BEGIN:VCARD\nVERSION:3.0\n";
+                vcardString += `FN:${item.name || item.converted}\n`;
+                vcardString += `TEL;TYPE=CELL:${item.converted}\n`;
+                vcardString += "END:VCARD\n";
+            });
+            const blob = new Blob([vcardString], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url; a.download = "contacts.vcf";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("تم تصدير ملف VCard بنجاح.");
+        }
+
+        function clearAll() {
+            inputElement.value = '';
+            whatsappMessageElement.value = '';
+            document.getElementById('chunk-size-input').value = '';
+            convertedList = [], invalidList = [], renderedChunks = [];
+            outputSection.classList.add('hidden');
+            inputElement.focus();
+        }
+
+        // --- UI & THEME ---
+        function setCopyFormat(format, element) {
+            copyFormat = format;
+            document.querySelectorAll('.copy-format-btn').forEach(btn => btn.classList.remove('active', 'bg-indigo-500', 'text-white'));
+            element.classList.add('active', 'bg-indigo-500', 'text-white');
+        }
+        
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.documentElement.classList.toggle('light');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcon(isDark);
+        }
+        function updateThemeIcon(isDark) {
+            themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toast.className = `fixed bottom-5 left-1/2 -translate-x-1/2 text-white py-2 px-5 rounded-lg shadow-xl flex items-center gap-2 z-50 fade-in ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
+            setTimeout(() => { toast.className = 'hidden'; }, 3000);
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                loginOverlay.classList.add('hidden');
+                mainApp.classList.remove('hidden');
+            } else {
+                loginOverlay.classList.remove('hidden');
+                mainApp.classList.add('hidden');
+            }
+
+            countries.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country.code;
+                option.textContent = `${country.name} (+${country.code})`;
+                countrySelector.appendChild(option);
+            });
+            
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            } else {
+                document.documentElement.classList.remove('light');
+                document.documentElement.classList.add('dark');
+            }
+            updateThemeIcon(savedTheme === 'dark');
+
+            lucide.createIcons();
+            
+            document.querySelector('.copy-format-btn[onclick*="\'comma\'"]').click();
+            
+            passwordInput.addEventListener('keyup', (e) => e.key === 'Enter' && handleLogin());
+            usernameInput.addEventListener('keyup', (e) => e.key === 'Enter' && handleLogin());
+        });
+    </script>
+</body>
+</html>
+
